@@ -1,0 +1,32 @@
+## ERD Diagram
+┌─────────────┐ ┌─────────────┐
+│ Supplier │ │ Product │
+├─────────────┤ ├─────────────┤
+│ id (PK) │────<│ id (PK) │
+│ name │ │ name │
+│ contact │ │ price │
+└─────────────┘ │ supplier_id │
+│ (FK) │
+└─────────────┘
+│
+┌──────┴──────┐
+│ │
+▼ ▼
+┌─────────────┐ ┌─────────────┐
+│ StockEntry │ │ Sale │
+├─────────────┤ ├─────────────┤
+│ id (PK) │ │ id (PK) │
+│ product_id │ │ product_id │
+│ (FK) │ │ (FK) │
+│ quantity │ │ quantity │
+│ date │ │ date │
+└─────────────┘ └─────────────┘
+
+
+**Relationships:**
+- Supplier (1) -----< (M) Product
+- Product (1) -----< (M) StockEntry
+- Product (1) -----< (M) Sale
+
+**Primary Keys:** id in all tables
+**Foreign Keys:** supplier_id, product_id (in StockEntry and Sale)
